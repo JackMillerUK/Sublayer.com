@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sublayer v3.0 — Mobile IDE, Local Server & Sketch Studio</title>
+  <meta name="description" content="Sublayer is a native iPadOS & iOS studio combining a multi-tab code IDE, local HTTP :8080 server, and Apple Pencil Pro sketch workspace." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Glass Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="24" width="44" height="28" rx="8" stroke="currentColor" stroke-opacity="0.45" stroke-width="3.5"/>
+            <rect x="10" y="10" width="44" height="28" rx="8" fill="url(#subGrad)" fill-opacity="0.18" stroke="url(#subGrad)" stroke-width="3.5"/>
+            <path d="M27 19L21 24L27 29M37 19L43 24L37 29" stroke="url(#subGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="subGrad" x1="10" y1="10" x2="54" y2="38" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#007AFF"/>
+                <stop offset="1" stop-color="#00D4FF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-name">Sublayer</span>
+        <span class="version-pill">v3.0</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#preview">Interactive Tour</a>
+        <a href="#how-it-works">How It Works</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle Light or Dark Theme" title="Switch Theme">
+          <span id="themeIcon">◐</span>
+        </button>
+        <a href="https://github.com/JackMillerUK/Sublayer/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Install v3.0
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Native iPadOS &amp; iOS Development Suite</div>
+          <h1>Code, serve, and sketch in <span class="gradient-text">layered harmony.</span></h1>
+          <p class="hero-sub">
+            Sublayer v3.0 brings a multi-tab code editor, an instant local <code>:8080</code> HTTP server, and an Apple Pencil Pro sketch studio directly onto your device—completely offline and stored in your Files app.
+          </p>
+
+          <div class="hero-cta">
+            <a href="https://github.com/JackMillerUK/Sublayer/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              Download from GitHub Releases
+            </a>
+            <a href="#how-it-works" class="btn btn-secondary btn-lg">
+              How It Works
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span>✓ Automatic Light &amp; Dark Mode</span>
+            <span>✓ On-Device Storage</span>
+            <span>✓ Zero Cloud Lock-in</span>
+          </div>
+        </div>
+
+        <!-- Live Interactive IDE Mockup -->
+        <div class="hero-card" id="preview">
+          <div class="window-chrome">
+            <div class="dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="window-tabs" role="tablist">
+              <button class="tab-btn active" data-tab="ide">/src/app.py</button>
+              <button class="tab-btn" data-tab="server">localhost:8080</button>
+              <button class="tab-btn" data-tab="sketch">Sketches/</button>
+            </div>
+            <span class="status-dot">● :8080</span>
+          </div>
+
+          <div class="window-body">
+            <!-- Tab 1: IDE -->
+            <div class="tab-panel active" id="panel-ide">
+              <pre><code><span class="c-muted"># Sublayer Multi-Tab IDE + Auto Bug Detector</span>
+<span class="c-kw">def</span> <span class="c-fn">start_workspace</span>(port=<span class="c-num">8080</span>):
+    modules = [<span class="c-str">"Editor"</span>, <span class="c-str">"HTTP_Server"</span>, <span class="c-str">"PencilKit_Sketch"</span>]
+    <span class="c-kw">for</span> layer <span class="c-kw">in</span> modules:
+        <span class="c-fn">print</span>(<span class="c-str">f"Mounted layer: {layer}"</span>)
+
+start_workspace()</code></pre>
+              <div class="terminal-bar">
+                <span class="t-label">OUTPUT &amp; SERVER LOGS</span>
+                <span class="t-ok">✓ 0 syntax errors • Executed in 4ms</span>
+              </div>
+            </div>
+
+            <!-- Tab 2: Localhost Server -->
+            <div class="tab-panel" id="panel-server">
+              <div class="browser-bar">
+                <span class="lock">🔓</span>
+                <span class="url-text">http://localhost:8080/</span>
+              </div>
+              <div class="dir-listing">
+                <h4>Directory listing for /</h4>
+                <ul>
+                  <li><a href="#preview">README.md</a></li>
+                  <li><a href="#preview">index.html</a></li>
+                  <li><a href="#preview">src/</a></li>
+                  <li><a href="#preview">assets/</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Tab 3: Sketch Studio -->
+            <div class="tab-panel" id="panel-sketch">
+              <div class="sketch-mock">
+                <div class="sketch-hud">
+                  <span class="badge-cyan">Pen • Barrel Roll: 24°</span>
+                  <span class="c-muted">On My Device / Sketches</span>
+                </div>
+                <svg class="sketch-wireframe" viewBox="0 0 320 130" fill="none">
+                  <rect x="24" y="18" width="110" height="90" rx="10" stroke="#00D4FF" stroke-width="2" stroke-dasharray="5 4"/>
+                  <path d="M134 63H186" stroke="#007AFF" stroke-width="2.5"/>
+                  <rect x="188" y="18" width="108" height="90" rx="10" stroke="#007AFF" stroke-width="2"/>
+                  <text x="48" y="67" fill="#00D4FF" font-family="monospace" font-size="12">Wireframe</text>
+                  <text x="214" y="67" fill="#007AFF" font-family="monospace" font-size="12">index.html</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Core Features Grid -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for real mobile workflows</h2>
+          <p>Every layer of Sublayer is designed to work seamlessly with touch, external keyboards, and Apple Pencil Pro.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="f-icon">⌘</div>
+            <h3>Multi-Tab Code IDE</h3>
+            <p>Open nested files with full <code>/DIR/FILE</code> tab paths, real-time syntax &amp; bracket bug detection, live Markdown preview, and a quick-symbol keyboard bar.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">⚡</div>
+            <h3>Local HTTP :8080 Server</h3>
+            <p>Spin up an on-device TCP web server in one tap. Browse Python-style directory listings or set a custom entry file to launch inside a dedicated browser tab.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">✒️</div>
+            <h3>Apple Pencil Pro Sketching</h3>
+            <p>A standalone PencilKit canvas with hover barrel-roll indicators, squeeze-to-erase haptics, folder organization, and one-tap PNG export to your projects.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">📂</div>
+            <h3>Native Files &amp; VS Code Export</h3>
+            <p>Everything lives in <strong>On My iPad / Sublayer</strong>. Share folders via AirDrop or export a ready-to-open <code>.code-workspace</code> file for desktop VS Code.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">🌓</div>
+            <h3>Adaptive Light &amp; Dark Theme</h3>
+            <p>Automatically detects your system appearance and shifts every toolbar, editor surface, sketch board, and brand mark between crisp Light and Obsidian Dark.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">📡</div>
+            <h3>MicroComms Bridge</h3>
+            <p>Jump directly into the companion MicroComms app from the activity bar—or automatically fall back to the latest GitHub release if it isn't installed yet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>How to install &amp; get started</h2>
+          <p>Go from download to running your first local web server on iPad or iPhone in under two minutes.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Get Sublayer v3.0</h3>
+            <p>Visit the official <a href="https://github.com/JackMillerUK/Sublayer/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> page to download the latest build or source archive for iPadOS &amp; iOS.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Create Your Workspace</h3>
+            <p>Open the Explorer sidebar to create folders and files (<code>.html</code>, <code>.css</code>, <code>.js</code>, <code>.py</code>, <code>.md</code>, <code>.swift</code>) or switch to the Sketch tab to diagram ideas.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Serve on Port :8080</h3>
+            <p>Tap <strong>Server</strong> in the top-right toolbar to start <code>http://localhost:8080</code>, pick an optional default launch file, and test your site live inside the IDE.</p>
+          </div>
+        </div>
+
+        <div class="cta-banner">
+          <div>
+            <h3>Ready to try Sublayer v3.0?</h3>
+            <p>Grab the latest release directly from GitHub.</p>
+          </div>
+          <a href="https://github.com/JackMillerUK/Sublayer/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+            Open GitHub Releases →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Sublayer v3.0 • Built by Jack Miller</span>
+      <a href="https://github.com/JackMillerUK/Sublayer/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
