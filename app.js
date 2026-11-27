@@ -15,20 +15,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 2. Automatic System Theme + Manual Override Toggle
+  // 2. Smooth Theme Sync + Dynamic Favicon (Dark-Icon.png / Light-Icon.png)
   const root = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
-  const savedTheme = localStorage.getItem("sublayer-theme");
+  const favicon = document.getElementById("favicon");
+  const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
-  if (savedTheme === "light" || savedTheme === "dark") {
-    root.setAttribute("data-theme", savedTheme);
+  function getResolvedTheme() {
+    const manual = root.getAttribute("data-theme");
+    if (manual === "light" || manual === "dark") return manual;
+    return systemDarkQuery.matches ? "dark" : "light";
   }
 
+  function applyTheme(theme, persist = false) {
+    if (persist) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("sublayer-theme", theme);
+    }
+    if (favicon) {
+      favicon.href = theme === "dark" ? "Dark-Icon.png" : "Light-Icon.png";
+    }
+  }
+
+  // Initialize on load
+  const savedTheme = localStorage.getItem("sublayer-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    applyTheme(savedTheme, true);
+  } else {
+    applyTheme(getResolvedTheme(), false);
+  }
+
+  // Update favicon automatically if OS theme changes while open
+  systemDarkQuery.addEventListener("change", (e) => {
+    if (!localStorage.getItem("sublayer-theme")) {
+      applyTheme(e.matches ? "dark" : "light", false);
+    }
+  });
+
+  // Manual toggle button
   themeToggle?.addEventListener("click", () => {
-    const isSystemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const current = root.getAttribute("data-theme") || (isSystemDark ? "dark" : "light");
-    const next = current === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("sublayer-theme", next);
+    const next = getResolvedTheme() === "dark" ? "light" : "dark";
+    applyTheme(next, true);
   });
 });
